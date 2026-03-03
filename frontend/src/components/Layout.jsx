@@ -4,46 +4,49 @@ import { useData } from "../context/DataContext";
 import { hasPermission } from "../utils/permissions";
 
 const Layout = ({ children }) => {
-  const { user, setUser } = useAuth();
+  const { user, logout } = useAuth();
   const { roles, permissions } = useData();
   const navigate = useNavigate();
 
+  // Handle Logout button
   const handleLogout = () => {
-    setUser(null);
-    navigate("/noaccess");
+    logout();
+    navigate("/"); // Redirect to root after logout
   };
-
-  const navItems = [
-    { name: "Dashboard", path: "/", permission: null },
-    { name: "Staff Management", path: "/staff", permission: "VIEW_STAFF" },
-    { name: "Role Management", path: "/role", permission: "VIEW_ROLE" },
-  ];
 
   return (
     <div className="layout">
+      {/* Sidebar Navigation */}
       <aside className="sidebar">
-        <div className="sidebar-header">
-          <h3>RBAC System</h3>
-          {user && <p>Welcome, {user.name}</p>}
-        </div>
+        <h3> App</h3>
+        <p>Welcome, {user?.name}</p>
+
         <nav>
           <ul>
-            {navItems.map((item) => (
-              (!item.permission || hasPermission(user, roles, item.permission, permissions)) && (
-                <li key={item.path}>
-                  <Link to={item.path}>{item.name}</Link>
-                </li>
-              )
-            ))}
+            <li><Link to="/dashboard">Dashboard</Link></li>
+
+            {/* 1. Only show Staff link if user has 'VIEW_STAFF' permission */}
+            {hasPermission(user, roles, "VIEW_STAFF", permissions) && (
+              <li><Link to="/staff">Staff</Link></li>
+            )}
+
+            {/* 2. Only show Role link if user has 'VIEW_ROLE' permission */}
+            {hasPermission(user, roles, "VIEW_ROLE", permissions) && (
+              <li><Link to="/role">Role</Link></li>
+            )}
           </ul>
         </nav>
-        <div className="sidebar-footer">
-          <button onClick={handleLogout} className="logout-btn">Logout</button>
-        </div>
+
+        <button onClick={handleLogout} className="logout-btn">
+          Logout
+        </button>
       </aside>
+
+      {/* Main Content Area */}
       <main className="content">
         {children}
       </main>
+
       <style>{`
         .layout { display: flex; }
         .sidebar { width: 200px; background: #ddd; padding: 15px; min-height: 100vh; }

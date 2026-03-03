@@ -1,16 +1,17 @@
-import { Sidebar } from './components/Sidebar'
-import {BrowserRouter} from "react-router-dom"
-import { SidebarRoute } from './route/SidebarRoute'
+
+import './App.css'
+import { BrowserRouter } from 'react-router-dom'
+import { AuthRoute } from './routes/AuthRoute'
+import { AuthProvider } from './context/AuthContext'
 function App() {
   return (
     <>
-    <BrowserRouter>
-    <div style={{display:"flex"}}>
-      <Sidebar/>
-      <SidebarRoute/> 
-    </div>
-    </BrowserRouter>
-    </>
+      <AuthProvider>
+        <BrowserRouter>
+          <AuthRoute />
+        </BrowserRouter>
+      </AuthProvider>
+    </> 
   )
 }
 

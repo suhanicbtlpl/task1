@@ -8,9 +8,9 @@ const ProtectedRoutes = ({ permission, children }) => {
   const { user } = useAuth();
   const { roles, permissions } = useData();
 
-  // If no logged in user
+  // If no logged in user, go to login page
   if (!user) {
-    return <Navigate to="/noaccess" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   // If permission required
